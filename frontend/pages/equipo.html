@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Equipo - PetCare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        .team-member-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border: 5px solid #fff;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .social-icon:hover {
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-container"></div>
+
+    <!-- Hero Section -->
+    <header class="bg-light py-5">
+        <div class="container text-center">
+            <h1 class="display-5 fw-bold text-primary">Nuestro Equipo</h1>
+            <p class="lead">Conoce a los profesionales que cuidan de tus mascotas</p>
+        </div>
+    </header>
+
+    <!-- Team Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Veterinarios Expertos</h2>
+                <p class="text-muted">Nuestro equipo de profesionales altamente calificados</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Team Member 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm text-center p-4">
+                        <div class="position-relative mb-4">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Dra. Laura Martínez" class="rounded-circle team-member-img mx-auto">
+                        </div>
+                        <h4 class="h5 fw-bold mb-1">Dra. Laura Martínez</h4>
+                        <p class="text-primary mb-3">Veterinaria Jefe</p>
+                        <p class="text-muted small">Especialista en medicina interna y cirugía de pequeños animales con más de 12 años de experiencia.</p>
+                        <div class="mt-3">
+                            <a href="#" class="text-primary me-2"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="text-primary me-2"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" class="text-primary"><i class="bi bi-envelope-fill"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm text-center p-4">
+                        <div class="position-relative mb-4">
+                            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Dr. Carlos Ramírez" class="rounded-circle team-member-img mx-auto">
+                        </div>
+                        <h4 class="h5 fw-bold mb-1">Dr. Carlos Ramírez</h4>
+                        <p class="text-primary mb-3">Cirujano Veterinario</p>
+                        <p class="text-muted small">Especialista en cirugía ortopédica y de tejidos blandos con enfoque en técnicas mínimamente invasivas.</p>
+                        <div class="mt-3">
+                            <a href="#" class="text-primary me-2"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="text-primary me-2"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" class="text-primary"><i class="bi bi-envelope-fill"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm text-center p-4">
+                        <div class="position-relative mb-4">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Dra. Ana Gómez" class="rounded-circle team-member-img mx-auto">
+                        </div>
+                        <h4 class="h5 fw-bold mb-1">Dra. Ana Gómez</h4>
+                        <p class="text-primary mb-3">Dermatóloga Veterinaria</p>
+                        <p class="text-muted small">Especialista en dermatología y alergias en perros y gatos, con amplia experiencia en tratamientos dermatológicos.</p>
+                        <div class="mt-3">
+                            <a href="#" class="text-primary me-2"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="text-primary me-2"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" class="text-primary"><i class="bi bi-envelope-fill"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm text-center p-4">
+                        <div class="position-relative mb-4">
+                            <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Dr. Andrés López" class="rounded-circle team-member-img mx-auto">
+                        </div>
+                        <h4 class="h5 fw-bold mb-1">Dr. Andrés López</h4>
+                        <p class="text-primary mb-3">Cardiólogo Veterinario</p>
+                        <p class="text-muted small">Especialista en cardiología con experiencia en diagnóstico y tratamiento de enfermedades cardíacas en mascotas.</p>
+                        <div class="mt-3">
+                            <a href="#" class="text-primary me-2"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="text-primary me-2"><i class="bi bi-linkedin"></i></a>
+                            <a href="#" class="text-primary"><i class="bi bi-envelope-fill"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Staff Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Nuestro Equipo de Apoyo</h2>
+                <p class="text-muted">Profesionales que hacen posible nuestra labor diaria</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Staff 1 -->
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="text-center">
+                        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sofía Ramírez" class="rounded-circle mb-3" style="width: 100px; height: 100px; object-fit: cover;">
+                        <h6 class="fw-bold mb-1">Sofía Ramírez</h6>
+                        <p class="text-muted small">Asistente Veterinaria</p>
+                    </div>
+                </div>
+
+                <!-- Staff 2 -->
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="text-center">
+                        <img src="https://randomuser.me/api/portraits/men/30.jpg" alt="Juan Pérez" class="rounded-circle mb-3" style="width: 100px; height: 100px; object-fit: cover;">
+                        <h6 class="fw-bold mb-1">Juan Pérez</h6>
+                        <p class="text-muted small">Técnico Veterinario</p>
+                    </div>
+                </div>
+
+                <!-- Staff 3 -->
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="text-center">
+                        <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="María González" class="rounded-circle mb-3" style="width: 100px; height: 100px; object-fit: cover;">
+                        <h6 class="fw-bold mb-1">María González</h6>
+                        <p class="text-muted small">Recepcionista</p>
+                    </div>
+                </div>
+
+                <!-- Staff 4 -->
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="text-center">
+                        <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Pedro Sánchez" class="rounded-circle mb-3" style="width: 100px; height: 100px; object-fit: cover;">
+                        <h6 class="fw-bold mb-1">Pedro Sánchez</h6>
+                        <p class="text-muted small">Técnico de Laboratorio</p>
+                    </div>
+                </div>
+
+                <!-- Staff 5 -->
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="text-center">
+                        <img src="https://randomuser.me/api/portraits/women/50.jpg" alt="Carolina Rojas" class="rounded-circle mb-3" style="width: 100px; height: 100px; object-fit: cover;">
+                        <h6 class="fw-bold mb-1">Carolina Rojas</h6>
+                        <p class="text-muted small">Peluquera Canina</p>
+                    </div>
+                </div>
+
+                <!-- Staff 6 -->
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="text-center">
+                        <img src="https://randomuser.me/api/portraits/men/70.jpg" alt="Miguel Ángel Díaz" class="rounded-circle mb-3" style="width: 100px; height: 100px; object-fit: cover;">
+                        <h6 class="fw-bold mb-1">Miguel Ángel Díaz</h6>
+                        <p class="text-muted small">Auxiliar Veterinario</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container text-center">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="h3 fw-bold mb-4">¿Listo para programar una cita?</h2>
+                    <p class="lead mb-4">Nuestro equipo está listo para brindar la mejor atención a tu mascota.</p>
+                    <a href="/pages/contacto.html" class="btn btn-light btn-lg px-4 me-2">
+                        <i class="bi bi-calendar-check me-2"></i>Agendar Cita
+                    </a>
+                    <a href="tel:+573001234567" class="btn btn-outline-light btn-lg px-4">
+                        <i class="bi bi-telephone-fill me-2"></i>Llamar Ahora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Lo que dicen nuestros clientes</h2>
+                <p class="text-muted">Testimonios de dueños de mascotas felices</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                <i class="bi bi-person-circle text-primary fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">María G.</h5>
+                                <div class="text-warning">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="card-text">"El Dr. Ramírez realizó una cirugía a mi perro y el resultado fue excelente. El seguimiento postoperatorio fue impecable."</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                <i class="bi bi-person-circle text-primary fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">Carlos M.</h5>
+                                <div class="text-warning">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="card-text">"La Dra. Martínez es increíble con mis gatos. Siempre está dispuesta a explicar todo con detalle y se nota que ama a los animales."</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                <i class="bi bi-person-circle text-primary fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0">Laura P.</h5>
+                                <div class="text-warning">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-half"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="card-text">"Todo el personal es muy amable y profesional. Mi perro se siente cómodo cada vez que venimos, lo cual es muy importante para mí."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-4">
+                        <i class="bi bi-heart-pulse me-2"></i>PetCare
+                    </h5>
+                    <p class="text-white-50">Cuidando de tus mascotas con amor y profesionalismo desde 2015. Tu mejor opción en salud y bienestar animal en Barranquilla.</p>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="fw-bold mb-4">Enlaces Rápidos</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <a href="/" class="text-white-50 text-decoration-none">Inicio</a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="/pages/servicios.html" class="text-white-50 text-decoration-none">Servicios</a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="/pages/equipo.html" class="text-white-50 text-decoration-none">Nuestro Equipo</a>
+                        </li>
+                        <li>
+                            <a href="/pages/contacto.html" class="text-white-50 text-decoration-none">Contacto</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="fw-bold mb-4">Horario de Atención</h6>
+                    <ul class="list-unstyled text-white-50">
+                        <li class="mb-2">Lunes a Viernes: 8:00 AM - 6:00 PM</li>
+                        <li class="mb-2">Sábados: 9:00 AM - 2:00 PM</li>
+                        <li>Domingos: Solo emergencias</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="fw-bold mb-4">Contáctanos</h6>
+                    <ul class="list-unstyled text-white-50">
+                        <li class="mb-3 d-flex">
+                            <i class="bi bi-geo-alt-fill text-primary me-3 mt-1"></i>
+                            <span>Carrera 45 #72-45, Barranquilla, Colombia</span>
+                        </li>
+                        <li class="mb-3 d-flex">
+                            <i class="bi bi-envelope-fill text-primary me-3 mt-1"></i>
+                            <a href="mailto:info@petcare.com" class="text-white-50 text-decoration-none">info@petcare.com</a>
+                        </li>
+                        <li class="d-flex">
+                            <i class="bi bi-telephone-fill text-primary me-3 mt-1"></i>
+                            <a href="tel:+573001234567" class="text-white-50 text-decoration-none">+57 300 123 4567</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary">
+            <div class="text-center pt-3">
+                <p class="mb-0 text-white-50 small">
+                    &copy; 2025 PetCare. Todos los derechos reservados. 
+                    <span class="d-block d-md-inline-block mt-2 mt-md-0">
+                        <i class="bi bi-heart-fill text-danger mx-1"></i> 
+                        Hecho con amor para tus mascotas
+                    </span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { renderNavbar } from '../js/navbar.js';
+        renderNavbar();
+    </script>
+</body>
+</html>

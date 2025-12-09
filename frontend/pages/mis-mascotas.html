@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Mascotas - Pet Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+    <div id="navbar-container"></div>
+
+    <div class="container py-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="display-5 fw-bold">
+                <i class="bi bi-heart text-danger me-2"></i>Mis Mascotas
+            </h1>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createPetModal">
+                <i class="bi bi-plus-circle me-2"></i>Agregar Mascota
+            </button>
+        </div>
+
+        <div class="row g-4" id="pets-container">
+            <div class="col-12 text-center py-5">
+                <div class="spinner-border text-primary" role="status"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Crear Mascota -->
+    <div class="modal fade" id="createPetModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Agregar Nueva Mascota</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="create-pet-form">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="species" class="form-label">Especie</label>
+                            <select class="form-select" id="species" name="species" required>
+                                <option value="Perro">Perro</option>
+                                <option value="Gato">Gato</option>
+                                <option value="Ave">Ave</option>
+                                <option value="Reptil">Reptil</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="breed" class="form-label">Raza</label>
+                            <input type="text" class="form-control" id="breed" name="breed">
+                        </div>
+                        <div class="mb-3">
+                            <label for="age" class="form-label">Edad (años)</label>
+                            <input type="number" step="0.1" class="form-control" id="age" name="age">
+                        </div>
+                        <div class="mb-3">
+                            <label for="image_url" class="form-label">Imagen (URL opcional)</label>
+                            <input type="url" class="form-control" id="image_url" name="image_url" placeholder="https://...">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { API_URL, fetchWithAuth, showAlert, isAuthenticated, getUserData } from '../config.js';
+        import { renderNavbar } from '../js/navbar.js';
+        
+        const userData = getUserData();
+        if (!isAuthenticated() || userData.role !== 'owner') {
+            window.location.href = '/pages/login.html';
+        }
+
+        renderNavbar();
+
+        const DEFAULT_PET_IMAGE = 'https://place-puppy.dev/300x200'; // puedes cambiarlo por tu URL
+
+        async function cargarMascotas() {
+            try {
+                const response = await fetchWithAuth(`${API_URL}/api/pets`);
+                const pets = await response.json();
+                renderPets(pets);
+            } catch (error) {
+                document.getElementById('pets-container').innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="bi bi-exclamation-triangle fs-1 text-warning"></i>
+                        <p class="mt-3">Error al cargar mascotas</p>
+                    </div>
+                `;
+            }
+        }
+
+        function renderPets(pets) {
+            const container = document.getElementById('pets-container');
+            
+            if (pets.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="bi bi-heart fs-1 text-muted"></i>
+                        <p class="mt-3 text-muted">No tienes mascotas registradas</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = pets.map(pet => {
+                const statusColors = {
+                    'sano': 'success',
+                    'enfermo': 'warning',
+                    'en_tratamiento': 'info',
+                    'critico': 'danger'
+                };
+                const statusColor = statusColors[pet.status] || 'secondary';
+                
+                const imageUrl = pet.image_url || DEFAULT_PET_IMAGE;
+
+                return `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card border-0 shadow-sm h-100">
+                            <img src="${imageUrl}" class="card-img-top" alt="${pet.name}">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <h5 class="fw-bold mb-0">${pet.name}</h5>
+                                    <span class="badge bg-${statusColor}">${pet.status}</span>
+                                </div>
+                                <p class="text-muted mb-2">
+                                    <i class="bi bi-heart me-2"></i>${pet.species}${pet.breed ? ` - ${pet.breed}` : ''}
+                                </p>
+                                ${pet.age ? `<p class="text-muted mb-2"><i class="bi bi-calendar me-2"></i>${pet.age} años</p>` : ''}
+                                <div class="d-flex gap-2 mt-3">
+                                    <a href="/pages/historial-medico.html?pet_id=${pet.id}" class="btn btn-sm btn-outline-primary flex-fill">
+                                        <i class="bi bi-clipboard2-pulse me-1"></i>Historial
+                                    </a>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="eliminarMascota(${pet.id})">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('create-pet-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+
+            try {
+                const response = await fetchWithAuth(`${API_URL}/api/pets`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    showAlert('Mascota creada exitosamente', 'success');
+                    bootstrap.Modal.getInstance(document.getElementById('createPetModal')).hide();
+                    e.target.reset();
+                    cargarMascotas();
+                } else {
+                    const data = await response.json();
+                    showAlert(data.detail || 'Error al crear mascota', 'danger');
+                }
+            } catch (error) {
+                showAlert('Error de conexión', 'danger');
+            }
+        });
+
+        window.eliminarMascota = async function(id) {
+            if (!confirm('¿Estás seguro de eliminar esta mascota?')) return;
+
+            try {
+                const response = await fetchWithAuth(`${API_URL}/api/pets/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    showAlert('Mascota eliminada', 'success');
+                    cargarMascotas();
+                } else {
+                    showAlert('Error al eliminar mascota', 'danger');
+                }
+            } catch (error) {
+                showAlert('Error de conexión', 'danger');
+            }
+        };
+
+        cargarMascotas();
+    </script>
+</body>
+</html>

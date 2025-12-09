@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar Email - Pet Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+    <div id="navbar-container"></div>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="card border-0 shadow-lg">
+                    <div class="card-body p-5 text-center" id="verification-content">
+                        <div class="spinner-border text-primary mb-3" role="status" style="width: 4rem; height: 4rem;"></div>
+                        <h3 class="fw-bold">Verificando tu cuenta...</h3>
+                        <p class="text-muted">Por favor espera un momento</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { API_URL } from '../config.js';
+        import { renderNavbar } from '../js/navbar.js';
+        
+        renderNavbar();
+
+        async function verificarEmail() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const token = urlParams.get('token');
+            
+            const container = document.getElementById('verification-content');
+
+            if (!token) {
+                container.innerHTML = `
+                    <div class="bg-danger bg-opacity-10 rounded-circle p-4 d-inline-flex mb-4">
+                        <i class="bi bi-x-circle fs-1 text-danger"></i>
+                    </div>
+                    <h3 class="fw-bold text-danger mb-3">Token Inválido</h3>
+                    <p class="text-muted mb-4">No se proporcionó un token de verificación válido.</p>
+                    <a href="/pages/register.html" class="btn btn-primary">Registrarse Nuevamente</a>
+                `;
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/api/verify-email?token=${token}`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    container.innerHTML = `
+                        <div class="bg-primary bg-opacity-10 rounded-circle p-4 d-inline-flex mb-4">
+                            <i class="bi bi-check-circle fs-1 text-primary"></i>
+                        </div>
+                        <h3 class="fw-bold text-primary mb-3">¡Cuenta Verificada!</h3>
+                        <p class="text-muted mb-4">
+                            Tu cuenta ha sido verificada exitosamente. Ya puedes iniciar sesión.
+                        </p>
+                        <a href="/pages/login.html" class="btn btn-primary btn-lg">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar Sesión
+                        </a>
+                    `;
+                } else {
+                    container.innerHTML = `
+                        <div class="bg-warning bg-opacity-10 rounded-circle p-4 d-inline-flex mb-4">
+                            <i class="bi bi-exclamation-triangle fs-1 text-warning"></i>
+                        </div>
+                        <h3 class="fw-bold text-warning mb-3">Error de Verificación</h3>
+                        <p class="text-muted mb-4">
+                            ${data.detail || 'El token de verificación es inválido o ha expirado.'}
+                        </p>
+                        <a href="/pages/register.html" class="btn btn-primary">Registrarse Nuevamente</a>
+                    `;
+                }
+            } catch (error) {
+                container.innerHTML = `
+                    <div class="bg-danger bg-opacity-10 rounded-circle p-4 d-inline-flex mb-4">
+                        <i class="bi bi-wifi-off fs-1 text-danger"></i>
+                    </div>
+                    <h3 class="fw-bold text-danger mb-3">Error de Conexión</h3>
+                    <p class="text-muted mb-4">
+                        No se pudo conectar con el servidor. Por favor, intenta más tarde.
+                    </p>
+                    <button class="btn btn-primary" onclick="location.reload()">
+                        <i class="bi bi-arrow-clockwise me-2"></i>Intentar Nuevamente
+                    </button>
+                `;
+            }
+        }
+
+        verificarEmail();
+    </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Registro Médico - Pet Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+    <div id="navbar-container"></div>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="card border-0 shadow-lg">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-4">
+                            <div class="bg-primary bg-opacity-10 rounded-circle p-3 d-inline-flex mb-3">
+                                <i class="bi bi-clipboard2-plus fs-1 text-primary"></i>
+                            </div>
+                            <h2 class="fw-bold">Nuevo Registro Médico</h2>
+                            <p class="text-muted">Completa la información de la consulta</p>
+                        </div>
+
+                        <form id="create-record-form">
+                            <div class="mb-3">
+                                <label for="pet_id" class="form-label fw-semibold">Mascota</label>
+                                <select class="form-select" id="pet_id" name="pet_id" required>
+                                    <option value="">Seleccionar mascota...</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="diagnosis" class="form-label fw-semibold">Diagnóstico</label>
+                                <textarea class="form-control" id="diagnosis" name="diagnosis" rows="3" required></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="treatment" class="form-label fw-semibold">Tratamiento</label>
+                                <textarea class="form-control" id="treatment" name="treatment" rows="3" required></textarea>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="weight" class="form-label fw-semibold">Peso (kg)</label>
+                                    <input type="number" step="0.01" class="form-control" id="weight" name="weight">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="temperature" class="form-label fw-semibold">Temperatura (°C)</label>
+                                    <input type="number" step="0.1" class="form-control" id="temperature" name="temperature">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="notes" class="form-label fw-semibold">Notas adicionales</label>
+                                <textarea class="form-control" id="notes" name="notes" rows="2"></textarea>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="next_visit" class="form-label fw-semibold">Próxima visita</label>
+                                <input type="date" class="form-control" id="next_visit" name="next_visit">
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-primary flex-fill" id="submit-btn">
+                                    <i class="bi bi-check-circle me-2"></i>Guardar Registro
+                                </button>
+                                <a href="/pages/registros-medicos.html" class="btn btn-outline-secondary">
+                                    Cancelar
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { API_URL, fetchWithAuth, showAlert, isAuthenticated, getUserData } from '../config.js';
+        import { renderNavbar } from '../js/navbar.js';
+        
+        const userData = getUserData();
+        if (!isAuthenticated() || userData.role !== 'veterinarian') {
+            window.location.href = '/pages/login.html';
+        }
+
+        renderNavbar();
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const appointmentId = urlParams.get('appointment_id');
+
+        async function cargarMascotas() {
+            try {
+                const response = await fetchWithAuth(`${API_URL}/api/pets`);
+                const pets = await response.json();
+                
+                const select = document.getElementById('pet_id');
+                select.innerHTML = '<option value="">Seleccionar mascota...</option>' +
+                    pets.map(p => `<option value="${p.id}">${p.name} - ${p.owner_name}</option>`).join('');
+            } catch (error) {
+                showAlert('Error al cargar mascotas', 'danger');
+            }
+        }
+
+        document.getElementById('create-record-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            
+            if (appointmentId) {
+                formData.append('appointment_id', appointmentId);
+            }
+
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Guardando...';
+
+            try {
+                const response = await fetchWithAuth(`${API_URL}/api/medical-records`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    showAlert('Registro médico creado exitosamente', 'success');
+                    setTimeout(() => window.location.href = '/pages/registros-medicos.html', 1500);
+                } else {
+                    const data = await response.json();
+                    showAlert(data.detail || 'Error al crear registro', 'danger');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Guardar Registro';
+                }
+            } catch (error) {
+                showAlert('Error de conexión', 'danger');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Guardar Registro';
+            }
+        });
+
+        cargarMascotas();
+    </script>
+</body>
+</html>

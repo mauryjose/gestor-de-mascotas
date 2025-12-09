@@ -1,0 +1,12 @@
+fastapi[standard]
+pymysql
+python-dotenv
+bcrypt
+passlib
+python-jose[cryptography]
+pydantic-settings
+passlib[bcrypt]
+email-validator
+argon2_cffi
+reportlab
+
